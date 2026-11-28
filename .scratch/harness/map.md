@@ -29,7 +29,7 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
     Refs: <ticket path>
     Co-Authored-By: <agent attribution>
     ```
-    `type` is one of `feat`, `fix`, `refactor`, `test`, `build`, `docs`, `chore`. `scope` is optional and drawn from a set that grows with the module map; it starts as `harness` only. The trailers form the last paragraph, `Decision:` may repeat, and empty trailers are omitted. Predecessors' decisions can be read with `git log --format='%h %s%n%(trailers:key=Decision,valueonly)'`.
+    `type` is one of `feat`, `fix`, `refactor`, `test`, `build`, `docs`, `chore`. `scope` is optional and drawn from a set that grows with the module map; it is `harness`, `core`, `viewmodel`, `ui`, `architecture` (Maven-module level, never per package). The trailers form the last paragraph, `Decision:` may repeat, and empty trailers are omitted. Predecessors' decisions can be read with `git log --format='%h %s%n%(trailers:key=Decision,valueonly)'`.
 
 ## Decisions so far
 
@@ -37,10 +37,11 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 
 - [Toolchain on Java 25](issues/01-toolchain-on-java-25.md): Error Prone 2.53.0, NullAway 0.14.4 (JSpecify, OnlyNullMarked), google-java-format 2.0.0 via Spotless and Maven 3.10.2 via the wrapper all work on JDK 25. Palantir is out. Every package needs its own `package-info.java`.
 - [UI stack status](issues/02-ui-stack-status.md): JavaFX 25, AtlantaFX and TestFX are all usable. Drop javafx-maven-plugin for exec-maven-plugin. Headless testing on JavaFX 25 rests on a fragile Monocle build; picking a line is open in "JavaFX version line".
+- [Module and package architecture](issues/03-module-and-package-architecture.md): Maven 3.10.2 (not Maven 4); modules `core` (no JavaFX), `viewmodel` (`javafx-base` only), `ui`, test-only `architecture`; no JPMS; ArchUnit fences: cross-package dependencies only on interfaces/records/enums/exceptions; a narrow rule for what counts as configuration.
 
 ## Not yet specified
 
-- **Building the skeleton.** Maven Wrapper and gates, ArchUnit and config↔record checks, the agent docs set, `.claude/` config, the CI workflow, and the `docs/harness.md` redaction with its pointer check. The slices graduate into `task` tickets once 03 and 04 settle their shape.
+- **Building the skeleton.** Maven Wrapper and gates, ArchUnit and config↔record checks, the agent docs set, `.claude/` config, the CI workflow, and the `docs/harness.md` redaction with its pointer check. The module layout and package skeleton are settled (03); the slices graduate into `task` tickets once 04 settles the gates.
 - **CI specifics.** Linux and Windows runners, headless JavaFX in CI. The headless mechanism depends on "JavaFX version line"; Linux headless is untested so far.
 - **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution.
 
