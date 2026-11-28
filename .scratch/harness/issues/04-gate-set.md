@@ -1,6 +1,6 @@
 Type: grilling
 Status: open
-Blocked by: 01, 03
+Blocked by: 03, 07
 
 # Gate set
 
