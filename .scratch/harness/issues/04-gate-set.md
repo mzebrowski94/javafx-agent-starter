@@ -17,3 +17,4 @@ Which mechanical gates does `verify` run, and which tool enforces each rule?
 - The `commit-msg` hook enforcing the commit format from the map's Notes: how it is installed (`core.hooksPath`) and what its rejection message says.
 - Line endings: a `.gitattributes` (e.g. `* text=auto eol=lf`) so Windows `core.autocrlf=true` cannot break `verify.sh` on Linux or make Spotless results differ per machine. Is a CRLF check part of `verify`?
 - What `verify` is: `mvnw verify` alone, or a script around it (adding the `docs/harness.md` pointer check).
+- Minimal tests as a rule: "JavaFX version line" allows one TestFX smoke test in `ui` plus behaviour-only ViewModel tests. What, if anything, enforces this (e.g. an ArchUnit rule confining TestFX to one package), versus a prose row. `verify` stays offline: no dependency-update check.
