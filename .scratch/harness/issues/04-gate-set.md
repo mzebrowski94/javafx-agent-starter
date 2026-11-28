@@ -15,4 +15,5 @@ Which mechanical gates does `verify` run, and which tool enforces each rule?
 - Lint messages written as instructions: where each tool allows custom messages.
 - Config as data: the `.properties`↔record binding and the two-way check.
 - The `commit-msg` hook enforcing the commit format from the map's Notes: how it is installed (`core.hooksPath`) and what its rejection message says.
+- Line endings: a `.gitattributes` (e.g. `* text=auto eol=lf`) so Windows `core.autocrlf=true` cannot break `verify.sh` on Linux or make Spotless results differ per machine. Is a CRLF check part of `verify`?
 - What `verify` is: `mvnw verify` alone, or a script around it (adding the `docs/harness.md` pointer check).
