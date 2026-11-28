@@ -1,0 +1,48 @@
+# Map: AI-ready harness for Project-F
+
+## Destination
+
+A repo skeleton where one `verify` command passes green on an empty JavaFX app with every gate active, and `docs/harness.md` lists every practice with a "Where it lives" pointer that exists (checked by `verify`).
+
+## Notes
+
+- **Execution override:** this map carries execution. Once the decisions a slice needs are settled, `task` tickets build it.
+- Conversation in Polish; every repo artifact (code, docs, glossary, lint messages, commits) in English.
+- Skills: grilling tickets call `grilling` + `domain-modeling`; ticket 03 also `codebase-design`; ticket 05 also `writing-for-agents`.
+- Local facts: Java 25 (JBR 25.0.4.1) installed; `mvn` not on PATH (use Maven Wrapper); `gh` not installed.
+- Standing decisions from charting:
+  - The app is not a game. Rules from `initial-rules.md` are rewritten as generic equivalents; product "pillars" stay an empty placeholder until the app's purpose is known.
+  - No FXML. UI is built in Java code and styled with AtlantaFX + CSS. Views bind to ViewModel properties; `Platform.runLater` is allowed in one UI-thread adapter only (rule detail in 03).
+  - `initial-rules.md` becomes `docs/harness.md`, a human-facing doc. CLAUDE.md does not point at it. `verify` checks its pointers and fails with an instruction naming the row to fix.
+  - Table columns: `Practice | Why | Where it lives | Kind`, where Kind is `build`, `test` or `prose`. Aim for as few `prose` rows as possible.
+  - "Code mode" folds into "reusable scripts in `.claude/scripts/`"; it is not a separate practice.
+  - No session journal. Continuity comes from contract-shaped commit messages, the failure table in `docs/workflow.md`, the handover prompt, and a short "Role" section in CLAUDE.md.
+  - `.scratch/` is tracked in git and deleted when this effort reaches its destination.
+  - Commit format applies from now on. It moves to CLAUDE.md in 05, and a `commit-msg` hook enforces it (04):
+    ```
+    <type>(<scope>): <imperative summary, max 72 chars, no period>
+
+    <Why: 1-3 sentences: the problem or cause diagnosed; what the diff cannot show.>
+
+    Decision: <decision taken> (over <rejected alternative>)
+    Config-Key: <new or changed tuning key>
+    Refs: <ticket path>
+    Co-Authored-By: <agent attribution>
+    ```
+    `type` is one of `feat`, `fix`, `refactor`, `test`, `build`, `docs`, `chore`. `scope` is optional and drawn from a set that grows with the module map; it starts as `harness` only. The trailers form the last paragraph, `Decision:` may repeat, and empty trailers are omitted. Predecessors' decisions can be read with `git log --format='%h %s%n%(trailers:key=Decision,valueonly)'`.
+
+## Decisions so far
+
+<!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
+
+## Not yet specified
+
+- **Building the skeleton.** Maven Wrapper and gates, ArchUnit and config↔record checks, the agent docs set, `.claude/` config, the CI workflow, and the `docs/harness.md` redaction with its pointer check. The slices graduate into `task` tickets once 03 and 04 settle their shape.
+- **CI specifics.** Linux and Windows runners, headless JavaFX in CI. Depends on what 02 finds about Monocle.
+- **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution.
+
+## Out of scope
+
+- The app's purpose and any domain logic.
+- Backend technologies (persistence, networking, etc.).
+- Packaging and installers (jlink, jpackage).
