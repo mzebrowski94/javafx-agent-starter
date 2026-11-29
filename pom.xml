@@ -314,6 +314,7 @@
                 <include>src/**/*.properties</include>
                 <include>.githooks/*</include>
                 <include>.claude/scripts/**/*.sh</include>
+                <include>.claude/hooks/*.sh</include>
                 <include>.mvn/jvm.config</include>
                 <include>.mvn/wrapper/*.properties</include>
                 <include>.gitattributes</include>
