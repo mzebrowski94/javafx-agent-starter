@@ -42,10 +42,11 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 - [Gate set](issues/04-gate-set.md): `verify` is `./mvnw verify` alone; javac/Error Prone/NullAway, ArchUnit, Checkstyle 14.4.0 (no PMD), Enforcer, Spotless; comments only as `///` on ports; no suppressions, no Mockito, no size limits except nesting; config binding deferred to an ADR until the first key; `commit-msg` hook installed by the build.
 - [Agent context docs](issues/05-agent-context-docs.md): root `CLAUDE.md` only (Role, Modules, Scope, Done, Final message, Read it when; ≤6000 chars, checked by a test in `architecture`); final message is the commit message plus `Next:`, only when there is a diff; `GLOSSARY.md` domain-only, starts empty; `docs/workflow.md` holds the failure protocol and a `Last hit` table pruned in `/upgrade-deps`.
 - [Maven skeleton and compiler gates](issues/08-maven-skeleton-and-compiler-gates.md): `./mvnw verify` is green on Windows (cold ~10 s, warm ~6 s); 74 curated Error Prone checks in `config/errorprone.cfg`; Spotless runs per module; `dependencyConvergence` includes test scope; `-q` cuts a failing round to ~250–700 tokens but hides javac lint warnings.
+- [Claude Code configuration](issues/06-claude-code-configuration.md): agents verify through `.claude/scripts/verify.sh` (formats, then filtered `./mvnw verify`) and a Stop hook enforces it when the tree changed; no format-on-edit hook and no fast subset; `ask` rules guard `CLAUDE.md` and the gate configs; one human-only skill, `/upgrade-deps`.
 
 ## Not yet specified
 
-- **Building the rest of the skeleton.** The `.claude/` config graduates into `task` tickets once "Claude Code configuration" settles it (the agent docs are now "Agent docs"); the CI workflow once "CI specifics" clears.
+- **Building the rest of the skeleton.** The CI workflow graduates into a `task` ticket once "CI specifics" clears.
 - **CI specifics.** Linux and Windows runners, headless JavaFX in CI. Headless is the JavaFX built-in platform (no xvfb); Linux headless is untested so far. CI also runs `.githooks/commit-msg` on every commit in the PR range ("Gate set"). The `verify` check stays required on `main` through branch protection (a GitHub setting), and Dependabot alerts are switched on there too.
 - **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution.
 

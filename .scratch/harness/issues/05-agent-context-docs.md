@@ -37,3 +37,7 @@ Settled in a grilling session on 2026-11-28/29. The agreed texts are assets: [CL
 **`docs/workflow.md`:** the failure protocol (read the first actual error; check the table; state the cause in one sentence before editing; one hypothesis per attempt; after two failed fixes stop and report the error, each hypothesis and what it showed) and the table `Symptom | Cause | Action | Last hit` (`YYYY-MM`). The table starts empty. The agent adds rows (criterion in Done, nowhere else) and updates `Last hit` when a row matches. Rows with `Last hit` older than six months are deleted in the `/upgrade-deps` session, which makes "rows that stop happening are deleted" checkable.
 
 **Budget:** `CLAUDE.md` at most 6000 characters (about 1500 tokens), measured in characters, because agents get around a line limit by joining lines. A JUnit test in `architecture` checks it, next to the `docs/harness.md` pointer check. Message: `CLAUDE.md is <n>/6000 characters; delete a line that no longer changes agent behaviour; do not shorten wording or move rules into another always-loaded file`. The `docs/harness.md` row for the thin always-on file has `Kind` `test`.
+
+## Comments
+
+- 2026-11-29, from "Claude Code configuration": the Done line in the [CLAUDE.md draft](../assets/05-claude-md-draft.md) now reads "`.claude/scripts/verify.sh` passes (it formats, then runs `./mvnw verify`)", because agents verify through that script.

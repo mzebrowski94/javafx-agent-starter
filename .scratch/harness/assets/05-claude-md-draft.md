@@ -26,7 +26,7 @@ Product pillars: not defined yet. Ask before a change that depends on product di
 
 Each line is yes or no. A no is not done.
 
-- `./mvnw verify` passes.
+- `.claude/scripts/verify.sh` passes (it formats, then runs `./mvnw verify`).
 - The diff touches only what the task names.
 - Every new domain word is in `GLOSSARY.md`.
 - Every new ViewModel test checks behaviour a View can see, not a getter or a one-to-one binding.
