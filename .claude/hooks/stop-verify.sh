@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Stop hook: a session may not end on a tree that fails verify.
-# Skips when the agent is already continuing from this hook, when nothing
-# outside .scratch/ changed, or when the tree is the one last verified green.
+# Skips when the agent is already continuing from this hook, or when the
+# tree's content (committed or not, .scratch/ aside) is the one last verified
+# green. With no stamp at all (fresh clone, after clean) it builds once.
 set -u
 
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
@@ -12,7 +13,6 @@ if [[ $input =~ \"stop_hook_active\"[[:space:]]*:[[:space:]]*true ]]; then
   exit 0
 fi
 
-tree_changed || exit 0
 if [[ -f target/verify.stamp && $(<target/verify.stamp) == "$(tree_stamp)" ]]; then
   exit 0
 fi

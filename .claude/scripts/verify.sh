@@ -109,5 +109,5 @@ fail() {
 ./mvnw -B -ntp spotless:apply >"$log" 2>&1 || fail
 ./mvnw -B -ntp verify >>"$log" 2>&1 || fail
 
-tree_stamp >"$stamp"
+tree_stamp >"$stamp" || rm -f "$stamp"
 echo 'VERIFY: PASS'

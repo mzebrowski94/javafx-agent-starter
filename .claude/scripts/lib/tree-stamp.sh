@@ -1,22 +1,25 @@
 # Shared by verify.sh and the Stop hook: one definition of "the tree".
-# The tree is the diff against HEAD plus every untracked, non-ignored file,
-# with .scratch/ (wayfinder tickets) left out of both.
-
-tree_pathspec=(-- . ':(exclude).scratch')
-
-tree_changed() {
-  ! git diff HEAD --quiet "${tree_pathspec[@]}" ||
-    [[ -n $(git ls-files --others --exclude-standard "${tree_pathspec[@]}") ]]
-}
+# The tree is the content of the working tree, every untracked, non-ignored
+# file included and .scratch/ (wayfinder tickets) left out, whether committed
+# or not. Its stamp is the git tree id of that content, so committing or
+# amending verified work keeps the stamp. Call it from the repository root.
 
 tree_stamp() {
-  local untracked
-  untracked=$(git ls-files --others --exclude-standard "${tree_pathspec[@]}")
-  {
-    git diff HEAD --binary --no-color --no-ext-diff --no-textconv "${tree_pathspec[@]}"
-    printf '%s\n' "$untracked"
-    if [[ -n $untracked ]]; then
-      printf '%s\n' "$untracked" | git hash-object --stdin-paths
-    fi
-  } | git hash-object --stdin
+  local index tmp status
+  index=$(git rev-parse --git-path index) || return 1
+  tmp=$PWD/target/tree-stamp.$$.index
+  mkdir -p target
+  # A copy of the real index keeps its stat cache, so unchanged files are not rehashed.
+  if [[ -f $index ]]; then
+    cp "$index" "$tmp" || return 1
+  fi
+  (
+    export GIT_INDEX_FILE=$tmp
+    git add -A -- . ':(exclude).scratch' &&
+      git rm -r -q --cached --ignore-unmatch -- .scratch &&
+      git write-tree
+  )
+  status=$?
+  rm -f "$tmp"
+  return $status
 }
