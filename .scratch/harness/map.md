@@ -40,10 +40,11 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 - [Module and package architecture](issues/03-module-and-package-architecture.md): Maven 3.10.2 (not Maven 4); modules `core` (no JavaFX), `viewmodel` (`javafx-base` only), `ui`, test-only `architecture`; no JPMS; ArchUnit fences: cross-package dependencies only on interfaces/records/enums/exceptions; a narrow rule for what counts as configuration.
 - [JavaFX version line](issues/07-javafx-version-line.md): JavaFX 27 + AtlantaFX 3.0.0 + built-in headless (no Monocle), heading for 29 LTS; upstream TestFX 4.0.18 for one smoke test only; every version bump happens in a human-started `/upgrade-deps` session (`verify` stays offline, Dependabot alerts only).
 - [Gate set](issues/04-gate-set.md): `verify` is `./mvnw verify` alone; javac/Error Prone/NullAway, ArchUnit, Checkstyle 14.4.0 (no PMD), Enforcer, Spotless; comments only as `///` on ports; no suppressions, no Mockito, no size limits except nesting; config binding deferred to an ADR until the first key; `commit-msg` hook installed by the build.
+- [Agent context docs](issues/05-agent-context-docs.md): root `CLAUDE.md` only (Role, Modules, Scope, Done, Final message, Read it when; ≤6000 chars, checked by a test in `architecture`); final message is the commit message plus `Next:`, only when there is a diff; `GLOSSARY.md` domain-only, starts empty; `docs/workflow.md` holds the failure protocol and a `Last hit` table pruned in `/upgrade-deps`.
 
 ## Not yet specified
 
-- **Building the rest of the skeleton.** The agent docs set and `.claude/` config graduate into `task` tickets once "Agent context docs" and "Claude Code configuration" settle them; the CI workflow once "CI specifics" clears.
+- **Building the rest of the skeleton.** The `.claude/` config graduates into `task` tickets once "Claude Code configuration" settles it (the agent docs are now "Agent docs"); the CI workflow once "CI specifics" clears.
 - **CI specifics.** Linux and Windows runners, headless JavaFX in CI. Headless is the JavaFX built-in platform (no xvfb); Linux headless is untested so far. CI also runs `.githooks/commit-msg` on every commit in the PR range ("Gate set"). The `verify` check stays required on `main` through branch protection (a GitHub setting), and Dependabot alerts are switched on there too.
 - **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution.
 

@@ -17,3 +17,5 @@ How is Claude Code configured for this repo in `.claude/`?
 - Project skills: a verify skill, a failure-protocol skill, others. Which earn their place, and which are just CLAUDE.md lines.
 - `.claude/scripts/` layout, and Windows (Git Bash) vs Linux parity.
 - The `/upgrade-deps` command from "JavaFX version line": a human-started session that lists available updates on demand (pinned `versions-maven-plugin`), lets the human pick, bumps only those, runs `verify`, and commits with `Decision:` trailers. Skill or command, and where the list comes from.
+- From "Agent context docs": the agent edits `CLAUDE.md` only when the task names it. Enforce this (e.g. a permissions `deny` or a hook), or leave it as the Scope line alone?
+- From "Agent context docs": `/upgrade-deps` also prunes `docs/workflow.md`, deleting rows whose `Last hit` is older than six months.
