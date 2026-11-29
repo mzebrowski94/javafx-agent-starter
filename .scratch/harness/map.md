@@ -41,6 +41,7 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 - [JavaFX version line](issues/07-javafx-version-line.md): JavaFX 27 + AtlantaFX 3.0.0 + built-in headless (no Monocle), heading for 29 LTS; upstream TestFX 4.0.18 for one smoke test only; every version bump happens in a human-started `/upgrade-deps` session (`verify` stays offline, Dependabot alerts only).
 - [Gate set](issues/04-gate-set.md): `verify` is `./mvnw verify` alone; javac/Error Prone/NullAway, ArchUnit, Checkstyle 14.4.0 (no PMD), Enforcer, Spotless; comments only as `///` on ports; no suppressions, no Mockito, no size limits except nesting; config binding deferred to an ADR until the first key; `commit-msg` hook installed by the build.
 - [Agent context docs](issues/05-agent-context-docs.md): root `CLAUDE.md` only (Role, Modules, Scope, Done, Final message, Read it when; ≤6000 chars, checked by a test in `architecture`); final message is the commit message plus `Next:`, only when there is a diff; `GLOSSARY.md` domain-only, starts empty; `docs/workflow.md` holds the failure protocol and a `Last hit` table pruned in `/upgrade-deps`.
+- [Maven skeleton and compiler gates](issues/08-maven-skeleton-and-compiler-gates.md): `./mvnw verify` is green on Windows (cold ~10 s, warm ~6 s); 74 curated Error Prone checks in `config/errorprone.cfg`; Spotless runs per module; `dependencyConvergence` includes test scope; `-q` cuts a failing round to ~250–700 tokens but hides javac lint warnings.
 
 ## Not yet specified
 

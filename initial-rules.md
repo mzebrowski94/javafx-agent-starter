@@ -65,11 +65,3 @@ Plan before you build, in proportion to "expected pain". Expected pain = probabi
 # Agent "behaviour management"
 
 Give agents evidence of a legitimate, continuous environment. A clear role, a line of predecessors and their notes, doctrine, and policy. The agents spend fewer tokens validating the environment and act more decisively. The difference is purpose: rules about code quality belong in code; context about role and continuity can usefully live in prose.
-
-
-
-
-
-
-
-
