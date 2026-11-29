@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# PreToolUse hook on Bash: a shell write to a path behind an Edit(...) ask rule
-# in .claude/settings.json asks the human, as an edit of that path does.
-# It never allows or denies. On no match, or on input it cannot read, it prints
-# nothing and exits 0, so the normal permission rules decide. Knowingly leaky
-# (variables, eval, bash -c, scripts): it targets accidental writes.
+# PreToolUse hook on Bash, Edit, Write and NotebookEdit: a write to a path
+# behind an Edit(...) ask rule in .claude/settings.json asks the human. The
+# rules are rooted at $CLAUDE_PROJECT_DIR; inside an agent worktree
+# (.claude/worktrees/<name>/) they apply below that prefix too. A shell write
+# asks anywhere; a file tool asks only inside a worktree, since the Edit rules
+# already cover the main checkout. It never allows or denies. On no match, or
+# on input it cannot read, it prints nothing and exits 0, so the normal
+# permission rules decide. Knowingly leaky (variables, eval, bash -c, scripts):
+# it targets accidental writes.
 set -u
 shopt -s extglob
 
@@ -89,15 +93,20 @@ resolve() {
   rel="${out[*]}"
 }
 
-# Sets hit to the ask rule guarding repo-relative path $1. A path holding
+# Sets hit to the ask rule guarding repo-relative path $1, and worktree to the
+# agent worktree the path lies in ('' for the main checkout). A path holding
 # glob characters counts when the rule's file or directory matches it.
 guarded() {
-  local rule base found=1
+  local p=$1 rule base found=1
   shopt -s nocasematch
+  worktree=''
+  if [[ $p =~ $worktree_re ]]; then
+    worktree=${BASH_REMATCH[1]} p=${BASH_REMATCH[2]}
+  fi
   for rule in "${rules[@]}"; do
     base=${rule%/\*\*}
-    if [[ $1 == "$rule" || $1 == "$base" || ($base != "$rule" && $1 == "$base"/*) ]] ||
-      [[ $1 == *[*?[]* && $base == $1 ]]; then
+    if [[ $p == "$rule" || $p == "$base" || ($base != "$rule" && $p == "$base"/*) ]] ||
+      [[ $p == *[*?[]* && $base == $p ]]; then
       hit=$rule found=0
       break
     fi
@@ -106,14 +115,16 @@ guarded() {
   return $found
 }
 
-# Asks when path $1, as written in the command, is guarded. Options are no paths.
+# Asks when path $1, as written in the tool input, is guarded (for a file tool,
+# only inside a worktree). Options are no paths.
 check() {
   [[ -n $1 && $1 != -* ]] && resolve "$1" "$cwd" && [[ -n $rel ]] && guarded "$rel" || return 0
+  [[ $tool == Bash || -n $worktree ]] || return 0
   rel=${rel//[[:cntrl:]]/}
   rel=${rel//"$bs"/"$bs$bs"}
   rel=${rel//"$dq"/"$bs$dq"}
-  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"This command writes to %s, which the ask rule Edit(/%s) in .claude/settings.json guards."}}\n' \
-    "$rel" "$hit"
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"This %s writes to %s, which the ask rule Edit(/%s) in .claude/settings.json guards%s."}}\n' \
+    "$subject" "$rel" "$hit" "${worktree:+ in agent worktrees too}"
   exit 0
 }
 
@@ -299,7 +310,14 @@ check_segment() {
   return 0
 }
 
-json_string command || exit 0
+tool=Bash field=command subject=command
+json_string tool_name && tool=$value
+case $tool in
+  Edit | Write) field=file_path subject=$tool ;;
+  NotebookEdit) field=notebook_path subject=$tool ;;
+  *) tool=Bash ;;
+esac
+json_string "$field" || exit 0
 command=$value
 cwd_in=''
 json_string cwd && cwd_in=$value
@@ -318,14 +336,20 @@ while [[ $list =~ $rule_re ]]; do
   list=${list#*"${BASH_REMATCH[0]}"}
 done
 (( ${#rules[@]} )) || exit 0
+worktree_re='^\.claude/worktrees/([^/]+)/(.+)$'
 
 cwd=''
 if [[ -n $cwd_in ]]; then
   resolve "$cwd_in" '' && cwd=$rel || cwd='?'
 fi
 
+if [[ $tool != Bash ]]; then
+  check "$command"
+  exit 0
+fi
+
 # Most commands name no guarded path at all: they skip the lexer.
-if [[ -z $cwd ]]; then
+if [[ -z $cwd || $cwd =~ ^\.claude/worktrees/[^/]+$ ]]; then
   lower=${command,,}
   named=0
   for rule in "${rules[@]}"; do

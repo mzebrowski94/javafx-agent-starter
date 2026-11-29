@@ -33,11 +33,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Edit|Write|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shell-writes.sh\"",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-writes.sh\"",
             "timeout": 10
           }
         ]
