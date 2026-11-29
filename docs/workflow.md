@@ -16,3 +16,4 @@ Rows come from failures actually hit. `Last hit` is `YYYY-MM`. Rows older than s
 
 | Symptom | Cause | Action | Last hit |
 |---|---|---|---|
+| `./mvnw` on Linux: "Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised" | `unzip` is not installed, so `mvnw` downloads the `.tar.gz` and checks it against the `.zip` checksum in `.mvn/wrapper/maven-wrapper.properties` (MWRAPPER-97). | Install `unzip` and run again. Do not change `distributionSha256Sum`. | 2026-11 |

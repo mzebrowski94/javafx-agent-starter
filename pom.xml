@@ -373,7 +373,6 @@
               <includes>
                 <include>*.md</include>
                 <include>docs/**/*.md</include>
-                <include>.scratch/**/*.md</include>
                 <include>*.xml</include>
                 <include>config/**/*.xml</include>
                 <include>config/*.cfg</include>

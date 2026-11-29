@@ -2,7 +2,7 @@
 # Checks a commit message against the project's commit format.
 # Usage: commit-msg <message-file>
 # Git runs it as the commit-msg hook (core.hooksPath=.githooks, set by the
-# root POM in validate); CI runs it on each commit message of a PR range.
+# root POM in validate).
 set -u
 
 types='feat|fix|refactor|test|build|docs|chore'

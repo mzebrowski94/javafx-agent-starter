@@ -42,11 +42,11 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 
 ## Not yet specified
 
-- **Building the rest of the skeleton.** The CI workflow graduates into a `task` ticket once "CI specifics" is resolved.
-- **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution. No qualifying row so far. The `README.md`-modified-with-empty-diff seen in agent worktrees is an artifact of this effort: worktrees were branched from `main`, which has no `.gitattributes`, so `core.autocrlf=true` checked files out as CRLF and a reset to `harness` left them; it disappears once `harness` lands on `main`.
+- **Seeding the failure-mode table.** Rows come only from failures actually hit while building, so this is revisited during execution. First row (2026-11-29): `mvnw` on Linux without `unzip`, from the Linux check in "CI specifics". The `README.md`-modified-with-empty-diff seen in agent worktrees is an artifact of this effort: worktrees were branched from `main`, which has no `.gitattributes`, so `core.autocrlf=true` checked files out as CRLF and a reset to `harness` left them; it disappears once `harness` lands on `main`.
 
 ## Out of scope
 
 - The app's purpose and any domain logic.
 - Backend technologies (persistence, networking, etc.).
 - Packaging and installers (jlink, jpackage).
+- [CI specifics](issues/15-ci-specifics.md): no CI (GitHub Actions) while the repo is developed privately on one machine; the gates run locally, and Linux was checked once in WSL instead. Returns as a fresh effort when the repo takes PRs or the template is shared.

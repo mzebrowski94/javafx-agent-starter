@@ -27,7 +27,7 @@ Kind says how a practice holds:
 
 | Practice | Why | Where it lives | Kind |
 |---|---|---|---|
-| One verify command | "Done" has one definition, and the agent can check it itself. `./mvnw verify` runs every gate for humans and CI. Agents run `verify.sh`, which formats first and prints only what to fix. | `pom.xml`, `.claude/scripts/verify.sh` | build |
+| One verify command | "Done" has one definition, and the agent can check it itself. `./mvnw verify` runs every gate for humans. Agents run `verify.sh`, which formats first and prints only what to fix. | `pom.xml`, `.claude/scripts/verify.sh` | build |
 | Verify before the session ends | A red tree is caught before the human reads the session. The Stop hook runs `verify.sh` when the tree changed since the last pass, and sends the agent back once on red. | `.claude/hooks/stop-verify.sh`, `.claude/settings.json` | build |
 | Reusable scripts and skills | The agent reuses the same driver every time, which saves tokens and makes the driver testable. Loops and fan-outs run inside a script, not through the context window. Project scripts run without a permission prompt. | `.claude/scripts/`, `.claude/skills/upgrade-deps/SKILL.md`, `.claude/settings.json` | prose |
 | Architecture tests | Boundaries fail the build instead of eroding. Only the composition root reaches `core` from `ui`; Views bind to ViewModel properties and do not listen; `Platform.runLater` only in the UI-thread adapter. | `architecture/src/test/java/dev/projectf/architecture/UiRulesTest.java` | test |
