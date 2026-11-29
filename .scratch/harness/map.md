@@ -18,18 +18,7 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
   - "Code mode" folds into "reusable scripts in `.claude/scripts/`"; it is not a separate practice.
   - No session journal. Continuity comes from contract-shaped commit messages, the failure table in `docs/workflow.md`, the handover prompt, and a short "Role" section in CLAUDE.md.
   - `.scratch/` is tracked in git and deleted when this effort reaches its destination.
-  - Commit format applies from now on. It moves to CLAUDE.md in 05, and a `commit-msg` hook enforces it (04):
-    ```
-    <type>(<scope>): <imperative summary, max 72 chars, no period>
-
-    <Why: 1-3 sentences: the problem or cause diagnosed; what the diff cannot show.>
-
-    Decision: <decision taken> (over <rejected alternative>)
-    Config-Key: <new or changed tuning key>
-    Refs: <ticket path>
-    Co-Authored-By: <agent attribution>
-    ```
-    `type` is one of `feat`, `fix`, `refactor`, `test`, `build`, `docs`, `chore`. `scope` is optional and drawn from a set that grows with the module map; it is `harness`, `core`, `viewmodel`, `ui`, `architecture` (Maven-module level, never per package). The trailers form the last paragraph, `Decision:` may repeat, and empty trailers are omitted. Predecessors' decisions can be read with `git log --format='%h %s%n%(trailers:key=Decision,valueonly)'`.
+  - Commit format: the "Final message" section of `CLAUDE.md` is the only copy; the `commit-msg` hook enforces it. Predecessors' decisions: `git log --format='%h %s%n%(trailers:key=Decision,valueonly)'`.
 
 ## Decisions so far
 
@@ -45,6 +34,7 @@ A repo skeleton where one `verify` command passes green on an empty JavaFX app w
 - [ArchUnit rules](issues/09-archunit-rules.md): 18 rules in four classes grouped by practice (fences, UI, anti-slop, tests), not one per module; main and test code told apart by class-file location; fences apply to main code only; `subscribe`, `TimeUnit.sleep` and `OptionalInt`/`Long`/`Double` also banned; one violation costs ~660 tokens with `-q`.
 - [Claude Code configuration](issues/06-claude-code-configuration.md): agents verify through `.claude/scripts/verify.sh` (formats, then filtered `./mvnw verify`) and a Stop hook enforces it when the tree changed; no format-on-edit hook and no fast subset; `ask` rules guard `CLAUDE.md` and the gate configs; one human-only skill, `/upgrade-deps`.
 - [Claude Code settings and verify hook](issues/13-claude-code-settings-and-verify-hook.md): `verify.sh` cuts a failing round to ~90–150 tokens with file and line (javac lint text included), and Spotless never fails a round; the Stop hook builds only when the tree outside `.scratch/` differs from the last PASS stamp; ask rules are `Edit(...)` only, since `Write(path)` rules match nothing; prompts were confirmed live.
+- [Agent docs](issues/12-agent-docs.md): `CLAUDE.md` and `docs/workflow.md` copied verbatim from the drafts, `GLOSSARY.md` with an empty `## Language`; `ClaudeMdBudgetTest` fails `verify` past 6000 characters (CR not counted) and finds the repo root by walking up to `.mvn`.
 
 ## Not yet specified
 
