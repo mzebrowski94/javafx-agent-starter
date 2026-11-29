@@ -227,6 +227,44 @@
           <artifactId>exec-maven-plugin</artifactId>
           <version>3.7.0</version>
         </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>versions-maven-plugin</artifactId>
+          <version>2.25.3</version>
+          <configuration>
+            <rulesUri>file:///${projectf.root}/config/versions-rules.xml</rulesUri>
+            <processDependencyManagementTransitive>false</processDependencyManagementTransitive>
+            <properties>
+              <property>
+                <name>error-prone.version</name>
+                <dependencies>
+                  <dependency>
+                    <groupId>com.google.errorprone</groupId>
+                    <artifactId>error_prone_core</artifactId>
+                  </dependency>
+                </dependencies>
+              </property>
+              <property>
+                <name>nullaway.version</name>
+                <dependencies>
+                  <dependency>
+                    <groupId>com.uber.nullaway</groupId>
+                    <artifactId>nullaway</artifactId>
+                  </dependency>
+                </dependencies>
+              </property>
+              <property>
+                <name>google-java-format.version</name>
+                <dependencies>
+                  <dependency>
+                    <groupId>com.google.googlejavaformat</groupId>
+                    <artifactId>google-java-format</artifactId>
+                  </dependency>
+                </dependencies>
+              </property>
+            </properties>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
 
@@ -344,6 +382,7 @@
                 <include>.githooks/*</include>
                 <include>.claude/scripts/**/*.sh</include>
                 <include>.claude/hooks/*.sh</include>
+                <include>.claude/skills/**/*.md</include>
                 <include>.mvn/jvm.config</include>
                 <include>.mvn/wrapper/*.properties</include>
                 <include>.gitattributes</include>
