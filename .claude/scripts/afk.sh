@@ -155,6 +155,7 @@ work() {
   fi
   subtype=$(json_field subtype "$out")
   cost=$(json_field total_cost_usd "$out")
+  [[ $cost =~ ^[0-9.eE+-]+$ ]] && cost=$(LC_NUMERIC=C printf '%.2f' "$cost")
   turns=$(json_field num_turns "$out")
   status=$(field "$t" Status)
 
