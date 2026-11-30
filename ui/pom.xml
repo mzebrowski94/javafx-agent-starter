@@ -63,6 +63,32 @@
         </executions>
       </plugin>
       <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>run</id>
+            <configuration>
+              <executable>${java.home}/bin/java</executable>
+              <arguments>
+                <argument>--module-path</argument>
+                <modulepath>
+                  <dependency>org.openjfx:javafx-base</dependency>
+                  <dependency>org.openjfx:javafx-graphics</dependency>
+                  <dependency>org.openjfx:javafx-controls</dependency>
+                </modulepath>
+                <argument>--add-modules</argument>
+                <argument>javafx.controls</argument>
+                <argument>--enable-native-access=javafx.graphics</argument>
+                <argument>-classpath</argument>
+                <classpath/>
+                <argument>dev.projectf.ui.Launcher</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>

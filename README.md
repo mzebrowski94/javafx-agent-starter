@@ -23,7 +23,7 @@ My latest practice run at setting up a Java project for AI coding agents, built 
 
 - [ ] Full AFK mode: agents working unattended for long stretches. For now the harness expects a human nearby to answer its permission prompts.
 - [ ] CI: the gates run only locally.
-- [ ] A one-command app start, without the JavaFX classpath warnings.
+- [ ] A one-command app start: `exec:exec@run` still needs a fresh `install` of the modules first.
 
 ## Getting started
 
@@ -41,7 +41,7 @@ Tested on Windows 11 and Ubuntu 24.04 (WSL2); macOS untested. On Linux, install 
 |---|---|
 | `./mvnw verify` | Runs every gate. Green means done. |
 | `bash .claude/scripts/verify.sh` | What agents run: formats the code, then runs `verify` and prints only the errors. |
-| `./mvnw -q install -DskipTests && ./mvnw -q -pl ui exec:java -Dexec.mainClass=dev.projectf.ui.Launcher` | Starts the app. |
+| `./mvnw -q install -DskipTests && ./mvnw -q -pl ui exec:exec@run` | Starts the app with JavaFX on the module path. |
 | `/upgrade-deps` (inside Claude Code) | Lists available updates, bumps the ones you pick, verifies and commits. |
 
 ## License
