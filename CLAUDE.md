@@ -58,3 +58,4 @@ Co-Authored-By: <agent attribution>
 |---|---|
 | `docs/workflow.md` | `verify` or a test fails |
 | `docs/adr/` (file names are the index) | your change touches what a file name names |
+| `.claude/skills/afk-ticket/SKILL.md` | the session runs unattended (AFK) |

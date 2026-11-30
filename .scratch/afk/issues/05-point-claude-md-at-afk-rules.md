@@ -1,5 +1,5 @@
 Type: task
-Status: blocked
+Status: resolved
 Session: 562052f1-7e0e-4ebf-8d93-6da50b9c3b27
 
 # Point CLAUDE.md at the AFK rules
@@ -25,5 +25,7 @@ Done when the row is in `CLAUDE.md` and `verify.sh` passes.
   ```
   | `.claude/skills/afk-ticket/SKILL.md` | the session runs unattended (AFK) |
   ```
+
+- 2026-11-30: the human approved the write; the row was added to `CLAUDE.md` with an edit tool in an attended session.
 
   Note that `map.md` already settled "Where the AFK rules live: in a skill the runner invokes, not in `CLAUDE.md`", and the runner already starts each session with `/afk-ticket`, so the row helps only an agent that runs unattended without the runner.
