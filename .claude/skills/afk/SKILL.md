@@ -18,4 +18,12 @@ The human wants tickets of one effort worked while they are away. Check the inpu
    Done when the human has confirmed the list. This is the last moment to ask anything.
 3. Start the run in the background: `bash .claude/scripts/afk.sh <effort> <NN ...>` with the confirmed numbers. Tell the human it started, which tickets it holds, and that they can leave. Done when the command runs.
 4. Wait for it to end; do not poll with sleep. Ask nothing, change nothing.
-5. Report from `.scratch/<effort>/afk-report.md` in the worktree: each ticket as done (its commit), blocked (the reason from its `## Comments`) or skipped (why), the total cost, and the branch `afk/<effort>` with its worktree path to review. Reviewing, merging into `main` and removing the worktree are the human's.
+5. Report from `.scratch/<effort>/afk-report.md` in the worktree: each ticket as done (its commit), blocked (the reason from its `## Comments`) or skipped (why), the total cost, and the branch `afk/<effort>` with its worktree path to review. Reviewing, merging into `main` and removing the worktree are the human's: end the report with their commands, `<effort>` filled in, to run from the main checkout in this order:
+   ```
+   git log --oneline main..afk/<effort>
+   git diff main...afk/<effort>
+   git merge --ff-only afk/<effort>
+   git worktree remove .claude/worktrees/afk-<effort>
+   git branch -d afk/<effort>
+   ```
+   When a blocked ticket's diff went to a stash, add `git stash list` to find `afk blocked: <ticket path>`; the stash outlives the worktree. Say that `--ff-only` fails when `main` has moved since the run started, and that the worktree goes only after the merge.
