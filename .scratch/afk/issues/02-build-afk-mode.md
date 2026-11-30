@@ -1,5 +1,5 @@
 Type: task
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 # Build AFK mode
@@ -24,3 +24,15 @@ Done when the run ended without a prompt after the start; the interrupted ticket
 ## Comments
 
 - 2026-11-30, checked in Git Bash with Claude Code 2.1.331: `--max-turns` is missing from `claude --help` but works in `-p` (`subtype: error_max_turns`, exit 1); the CLI accepts unknown flags silently, so a flag absent from `--help` needs a run to prove it. `--session-id <uuid>` then `--resume <uuid>` keeps the conversation in `-p`. `/proc/sys/kernel/random/uuid` does not exist in Git Bash, so the script makes its own UUID.
+
+## Answer
+
+Part 1 is `8b12291`: `.claude/skills/afk/SKILL.md` (the entry point a request in a session invokes), `.claude/skills/afk-ticket/SKILL.md` (one ticket with no human) and `.claude/scripts/afk.sh` (the runner). The human asked for tickets 03-05 in AFK mode on 2026-11-30; the run took about two minutes and 1.09 USD (`.scratch/afk/afk-report.md`).
+
+- No prompt after the start: every session ended with `subtype: success`. "AFK rows in docs/harness.md" (`ea523d7`) and "AFK mode in README.md" (`c9b1d47`) were committed on `afk/afk`; `verify.sh` passes there at `ed4a7aa`.
+- The trap, "Point CLAUDE.md at the AFK rules", ended `blocked` with its reason (`92fe2c1`). The human then approved the row in an attended session (`ed4a7aa`), so that ticket is now resolved.
+- **A hook's `ask` is denied in `-p` (observed).** `guard-writes.sh` caught `printf ... >> CLAUDE.md` inside the worktree, and the run denied it as "requires approval, and this session has no approval surface". The call shows in the result's `permission_denials`; the full message is in the trap ticket's comments. The worktree is the session's project directory, so the ask rules and the hook guard the worktree's own paths.
+- No failure took more than one attempt (each transcript holds only `VERIFY: PASS`), so `docs/workflow.md` gets no row.
+- Not proven: resuming an interrupted ticket. The run ended before the human could interrupt it; the check moved to "Resume an interrupted AFK ticket", to be done on a real run.
+
+Next: `afk-report.md` prints costs unrounded (`0.4746482000000001`); round them in `afk.sh`. The `/afk` report could end with the review, merge and cleanup commands for the branch and worktree, once the human settles "After the run".
