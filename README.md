@@ -10,7 +10,7 @@ My latest practice run at setting up a Java project for AI coding agents, built 
 
 > ### 📖 [`docs/harness.md`](docs/harness.md): the harness, practice by practice
 >
-> The heart of this repo. 40 practices for working with coding agents, each with the reason it exists and the file that carries it. 14 hold through the build, 8 through tests, and 18 are still written guidance. A test fails `verify` when one of its pointers goes stale, so the table can't quietly drift away from the repo.
+> The heart of this repo. 44 practices for working with coding agents, each with the reason it exists and the file that carries it. 15 hold through the build, 8 through tests, and 21 are still written guidance. A test fails `verify` when one of its pointers goes stale, so the table can't quietly drift away from the repo.
 
 ## What you get
 
@@ -21,7 +21,7 @@ My latest practice run at setting up a Java project for AI coding agents, built 
 
 ## 🔧 Still to do
 
-- [ ] Full AFK mode: agents working unattended for long stretches. For now the harness expects a human nearby to answer its permission prompts.
+- [x] Full AFK mode: agents work a queue of prepared tickets unattended, one commit per ticket on their own branch, and block a ticket instead of waiting for an answer.
 - [ ] CI: the gates run only locally.
 - [ ] A one-command app start: `exec:exec@run` still needs a fresh `install` of the modules first.
 
@@ -42,6 +42,7 @@ Tested on Windows 11 and Ubuntu 24.04 (WSL2); macOS untested. On Linux, install 
 | `./mvnw verify` | Runs every gate. Green means done. |
 | `bash .claude/scripts/verify.sh` | What agents run: formats the code, then runs `verify` and prints only the errors. |
 | `./mvnw -q install -DskipTests && ./mvnw -q -pl ui exec:exec@run` | Starts the app with JavaFX on the module path. |
+| "Work tickets 03-05 of afk in AFK mode" (inside Claude Code) | The `/afk` skill checks the tickets with you, then works them unattended on branch `afk/<effort>`. |
 | `/upgrade-deps` (inside Claude Code) | Lists available updates, bumps the ones you pick, verifies and commits. |
 
 ## License
