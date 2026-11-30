@@ -28,6 +28,7 @@ One request in an ordinary Claude Code session ("work tickets X of <effort> in A
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
 - [Claude Code headless facts](issues/01-claude-code-headless-facts.md): in `claude -p` anything that would prompt is denied, not hung (explicit `ask` rules included); hooks, skills and `CLAUDE.md` load as in an interactive session; `--max-turns`, `--max-budget-usd` and `--output-format json` cover the limits and the report; no sandbox on native Windows.
+- [AFK rows in docs/harness.md](issues/03-afk-rows-in-harness-doc.md): four rows (fenced unattended sessions, runs started by a request, resumed tickets, block instead of ask) point at `afk.sh`, `settings.json` and the two AFK skills.
 
 ## Not yet specified
 

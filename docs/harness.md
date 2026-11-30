@@ -45,6 +45,7 @@ Kind says how a practice holds:
 | Every version bump in a human-started session | A bump is a decision with a risk, so it is made while the human watches. `/upgrade-deps` lists the classified updates, the human picks, and the agent bumps only that and verifies. | `.claude/skills/upgrade-deps/SKILL.md`, `.claude/scripts/dependency-updates.sh`, `config/versions-rules.xml` | prose |
 | `verify` stays offline | The gate gives the same answer tomorrow and does not fail on the network. No update check is bound to the lifecycle: versions-maven-plugin sits in `pluginManagement` only. | `pom.xml` | prose |
 | The harness doc cannot drift | This table is only worth reading while it is true. `verify` checks every pointer, headings included, and every Kind. | `architecture/src/test/java/dev/projectf/architecture/HarnessDocPointersTest.java` | test |
+| Unattended sessions are fenced | With nobody present, a prompt has no one to answer it, and a runaway ticket has no one to stop it. Each AFK ticket runs in `claude -p` with permission prompts off, so every `ask` rule acts as a deny and a guarded edit becomes a proposal in `Next:`; it stops at 150 turns or 5 USD. | `.claude/scripts/afk.sh`, `.claude/settings.json` | build |
 
 ## Workflow: how a session runs
 
@@ -62,6 +63,8 @@ Kind says how a practice holds:
 | Contract-shaped commit messages | The human reviews faster, and the next agent can read why something was built before reversing it. A session with a diff ends with its commit message plus `Next:`. The hook rejects a message that breaks the format, and the first `verify` in a clone installs it (execution install-git-hooks). | `CLAUDE.md#final-message`, `.githooks/commit-msg`, `pom.xml` | build |
 | A fresh-session prompt | Long contexts degrade, and the handover is best written by the one who knows what matters. At a natural stopping point, `Next:` says whether a fresh session would go better and gives its standalone prompt. | `CLAUDE.md#final-message` | prose |
 | Agents do not publish | What leaves the machine is the human's call. `git push` is denied to agents. | `.claude/settings.json` | build |
+| Unattended runs started by a request | A queue of prepared tickets gets worked while the human is away. The human asks in a session and never runs the script; `/afk` checks the tickets while they are still there, then starts the runner. Each ticket gets a fresh `claude -p`, so its context starts clean and one failure does not spoil the rest. One worktree and branch `afk/<effort>` per effort, one commit per ticket, a report, no push; review and merge are the human's. | `.claude/skills/afk/SKILL.md`, `.claude/scripts/afk.sh`, `.claude/skills/afk-ticket/SKILL.md#steps` | prose |
+| An interrupted ticket resumes | A closed terminal or a crash mid-ticket loses neither the work nor the context. Each ticket's session id is written beside `Status: claimed`, and the next run for the effort resumes that session in the same worktree, uncommitted diff included, before the rest of the queue. | `.claude/scripts/afk.sh`, `.claude/skills/afk-ticket/SKILL.md#one-ticket-no-human` | prose |
 
 ## Planning
 
@@ -74,3 +77,4 @@ Kind says how a practice holds:
 | Practice | Why | Where it lives | Kind |
 |---|---|---|---|
 | A role and a line of predecessors | An agent that sees a legitimate, continuous environment spends fewer tokens validating it and acts more decisively. `CLAUDE.md` names the role, the human owner and the product pillars (not defined yet); predecessors' notes are commit bodies, read per path. | `CLAUDE.md#role` | prose |
+| Block, do not ask, when unattended | A question asked with nobody present is never answered, and a guess at what the human would say is worse than none. Where `CLAUDE.md` says to ask, stop or wait, an AFK session blocks the ticket: its diff goes to a named stash, the reason and the proposal to the ticket's comments, and the run moves on. Tickets that wait on it are skipped, and a session that ends without resolving its ticket is blocked by the runner. | `.claude/skills/afk-ticket/SKILL.md#block-the-ticket`, `.claude/scripts/afk.sh` | prose |
